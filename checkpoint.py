@@ -5297,6 +5297,7 @@ def handle_slack_message_event(event: Dict[str, Any]) -> None:
                 or "building" in message_text
                 or "buzzcard" in message_text
                 or "buzz card" in message_text
+                or ("shop" in message_text and "access" in message_text)
             ):
                 # physical access-related request
                 slack.chat_postMessage(
