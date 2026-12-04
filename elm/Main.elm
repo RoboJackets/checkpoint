@@ -2243,35 +2243,6 @@ viewPerson model =
                             ]
                         ]
                    , h5 [ class "mt-4" ] [ text "Events" ]
-                   , case model.events of
-                        Just (Err (BadStatus 404)) ->
-                            text ""
-
-                        Just (Err err) ->
-                            div [ class "alert", class "alert-danger" ]
-                                [ text
-                                    ((case err of
-                                        BadUrl errorMessage ->
-                                            errorMessage
-
-                                        Timeout ->
-                                            "There was a timeout while retrieving events."
-
-                                        NetworkError ->
-                                            "There was a network error while retrieving events."
-
-                                        BadStatus statusCode ->
-                                            "The server returned status code " ++ String.fromInt statusCode ++ " while retrieving events."
-
-                                        BadBody errorMessage ->
-                                            "There was an error parsing events: " ++ errorMessage ++ "."
-                                     )
-                                        ++ " Reload the page to try again."
-                                    )
-                                ]
-
-                        _ ->
-                            text ""
                    , small [ class "text-secondary" ]
                         [ text
                             ("Events are retrieved from downstream systems and shown on a best-effort basis. All times are in your local time zone ("
@@ -2304,10 +2275,33 @@ viewPerson model =
                                                 ]
                                             ]
 
-                                Just (Err _) ->
+                                Just (Err (BadStatus 404)) ->
                                     div [ class "row", class "mt-3" ]
                                         [ table [ class "table" ]
                                             [ tbody [] [] ]
+                                        ]
+
+                                Just (Err err) ->
+                                    div [ class "alert", class "alert-danger", class "mt-3" ]
+                                        [ text
+                                            ((case err of
+                                                BadUrl errorMessage ->
+                                                    errorMessage
+
+                                                Timeout ->
+                                                    "There was a timeout while retrieving events."
+
+                                                NetworkError ->
+                                                    "There was a network error while retrieving events."
+
+                                                BadStatus statusCode ->
+                                                    "The server returned status code " ++ String.fromInt statusCode ++ " while retrieving events."
+
+                                                BadBody errorMessage ->
+                                                    "There was an error parsing events: " ++ errorMessage ++ "."
+                                             )
+                                                ++ " Reload the page to try again."
+                                            )
                                         ]
 
                                 Nothing ->
