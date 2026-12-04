@@ -3944,6 +3944,12 @@ def describe_workspace_user_settings_event(
             + " in Google Workspace"
         )
 
+    if event["name"] == "UNBLOCK_USER_SESSION":
+        user_email = get_parameter_value("USER_EMAIL", event["parameters"])
+        user_display_name = get_actor(email=user_email, customer_id=customer_id)["actorDisplayName"]
+
+        return "unblocked a Google Workspace session for " + str(user_display_name)
+
     return None
 
 
