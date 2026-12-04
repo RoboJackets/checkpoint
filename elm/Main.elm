@@ -1655,37 +1655,6 @@ viewPerson model =
                         _ ->
                             []
                    )
-                ++ (case model.events of
-                        Just (Err (BadStatus 404)) ->
-                            []
-
-                        Just (Err err) ->
-                            [ div [ class "alert", class "alert-danger" ]
-                                [ text
-                                    ((case err of
-                                        BadUrl errorMessage ->
-                                            errorMessage
-
-                                        Timeout ->
-                                            "There was a timeout while retrieving events."
-
-                                        NetworkError ->
-                                            "There was a network error while retrieving events."
-
-                                        BadStatus statusCode ->
-                                            "The server returned status code " ++ String.fromInt statusCode ++ " while retrieving events."
-
-                                        BadBody errorMessage ->
-                                            "There was an error parsing events: " ++ errorMessage ++ "."
-                                     )
-                                        ++ " Reload the page to try again."
-                                    )
-                                ]
-                            ]
-
-                        _ ->
-                            []
-                   )
                 ++ -- show name
                    (case model.selectedDirectoryId of
                         Just _ ->
@@ -2306,10 +2275,33 @@ viewPerson model =
                                                 ]
                                             ]
 
-                                Just (Err _) ->
+                                Just (Err (BadStatus 404)) ->
                                     div [ class "row", class "mt-3" ]
                                         [ table [ class "table" ]
                                             [ tbody [] [] ]
+                                        ]
+
+                                Just (Err err) ->
+                                    div [ class "alert", class "alert-danger", class "mt-3" ]
+                                        [ text
+                                            ((case err of
+                                                BadUrl errorMessage ->
+                                                    errorMessage
+
+                                                Timeout ->
+                                                    "There was a timeout while retrieving events."
+
+                                                NetworkError ->
+                                                    "There was a network error while retrieving events."
+
+                                                BadStatus statusCode ->
+                                                    "The server returned status code " ++ String.fromInt statusCode ++ " while retrieving events."
+
+                                                BadBody errorMessage ->
+                                                    "There was an error parsing events: " ++ errorMessage ++ "."
+                                             )
+                                                ++ " Reload the page to try again."
+                                            )
                                         ]
 
                                 Nothing ->
